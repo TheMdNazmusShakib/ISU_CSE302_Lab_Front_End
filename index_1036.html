@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coursera Prototype</title>
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+  body {
+    padding-top: 60px;
+    background-color: #f8f9fa;
+  }
+
+  .navbar-brand {
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  .course-card {
+    margin-bottom: 20px;
+  }
+
+  .rating {
+    font-weight: bold;
+    color: #ffc107;
+  }
+
+  .card-img-top {
+    height: 180px;
+    object-fit: cover;
+    width: 100%;
+    border-bottom: 1px solid #ddd;
+  }
+</style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Coursera</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Courses</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Log In</a></li>
+        <li class="nav-item">
+          <a class="btn btn-light ms-2" href="#" role="button">Join for Free</a>
+        </li>
+      </ul>
+
+      <!-- Search Bar -->
+      <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search courses..." id="navbarSearch">
+      </form>
+    </div>
+  </div>
+</nav>
+
+  <!-- Hero Section -->
+  <div class="container text-center mb-5">
+    <h1 class="mt-4">Welcome to Coursera</h1>
+    <p class="lead">Explore top-rated courses from leading providers</p>
+  </div>
+
+  <!-- Course List -->
+  <div class="container">
+  <div class="row" id="course-list">
+    <!-- Cards will be injected here -->
+  </div>
+</div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Embedded JSON and JS -->
+  <script>
+    const data = {
+  "courses": [
+    {
+      "title": "Python for Everybody",
+      "provider": "University of Michigan",
+      "rating": 4.8,
+      "image": "https://ik.imagekit.io/k9dv38qhx/python.jpg?updatedAt=1758519720323"
+    },
+    {
+      "title": "Google Data Analytics",
+      "provider": "Google",
+      "rating": 4.7,
+      "image": "https://ik.imagekit.io/k9dv38qhx/google-data-analytics.jpg?updatedAt=1758519721902"
+    },
+    {
+      "title": "AI Essentials",
+      "provider": "Google",
+      "rating": 4.9,
+      "image": "https://ik.imagekit.io/k9dv38qhx/pexels-agk42-2599244.jpg?updatedAt=1758520089923"
+    },
+    {
+      "title": "Introduction to Machine Learning",
+      "provider": "Stanford University",
+      "rating": 4.6,
+      "image": "https://ik.imagekit.io/k9dv38qhx/introduction-to-machine-learning.jpg?updatedAt=1758519722627"
+    },
+    {
+      "title": "Web Development Bootcamp",
+      "provider": "UC Davis",
+      "rating": 4.5,
+      "image": "https://ik.imagekit.io/k9dv38qhx/web-development-bootcamp.jpg?updatedAt=1758519713690"
+    },
+    {
+      "title": "Excel Skills for Business",
+      "provider": "Macquarie University",
+      "rating": 4.7,
+      "image": "https://ik.imagekit.io/k9dv38qhx/excel-skills-for-business.jpg?updatedAt=1758519724924"
+    },
+    {
+      "title": "Cybersecurity Fundamentals",
+      "provider": "IBM",
+      "rating": 4.8,
+      "image": "https://ik.imagekit.io/k9dv38qhx/cybersecurity-fundamentals.jpg?updatedAt=1758519718185"
+    },
+    {
+      "title": "Digital Marketing Specialization",
+      "provider": "University of Illinois",
+      "rating": 4.6,
+      "image": "https://ik.imagekit.io/k9dv38qhx/digital-marketing-specialization.jpg?updatedAt=1758519717466"
+    },
+    {
+      "title": "Project Management Principles",
+      "provider": "University of California, Irvine",
+      "rating": 4.7,
+      "image": "https://ik.imagekit.io/k9dv38qhx/project-management-principles.jpg?updatedAt=1758519720940"
+    }
+  ]
+};
+    const container = document.getElementById("course-list");
+
+  data.courses.forEach(course => {
+    const col = document.createElement("div");
+    col.className = "col-md-4";
+
+    const card = document.createElement("div");
+    card.className = "card course-card shadow-sm";
+
+    card.innerHTML = `
+      <img src="${course.image}" class="card-img-top" alt="${course.title}">
+      <div class="card-body">
+        <h5 class="card-title">${course.title}</h5>
+        <p class="card-text">Provider: ${course.provider}</p>
+        <p class="rating">Rating: ${course.rating} ⭐</p>
+        <a href="#" class="btn btn-primary">Enroll</a>
+      </div>
+    `;
+
+    col.appendChild(card);
+    container.appendChild(col);
+  });
+
+  // Search functionality
+  document.getElementById("navbarSearch").addEventListener("input", function () {
+    const query = this.value.toLowerCase();
+    const courseCards = document.querySelectorAll(".course-card");
+
+    courseCards.forEach(card => {
+      const title = card.querySelector(".card-title").textContent.toLowerCase();
+      card.style.display = title.includes(query) ? "block" : "none";
+    });
+  });
+  </script>
+<!-- Footer -->
+<footer class="bg-dark text-white mt-5">
+  <div class="container py-4">
+    <div class="row">
+      <div class="col-md-4">
+        <h5>About</h5>
+        <p>This is a student prototype inspired by Coursera using HTML, CSS, JS, JSON, and Bootstrap.</p>
+      </div>
+      <div class="col-md-4">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white text-decoration-none">Home</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Courses</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Join for Free</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h5>Contact</h5>
+        <p>Email: themdnazmusshakib@gmail.com</p>
+        <p>Location: Dhaka, Bangladesh</p>
+      </div>
+    </div>
+    <hr class="border-light" />
+    <p class="text-center mb-0">&copy; 2025 Coursera Prototype by Md. Nazmus Shakib. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
